@@ -1,12 +1,19 @@
-# Monad · Hasta ve personel yönetimi
+# Monad · Patient and Staff Management
 
-Java 21, Spring Boot ve Vaadin ile hazırlanmış Türkçe bir web uygulaması. Hasta ve personel kayıtlarını filtreleyebilir, bilgileri düzenleyebilir, atamaları yönetebilir ve görev ekleyebilirsiniz.
+[![Maven tests](https://github.com/EralpAL/monad-project/actions/workflows/test.yml/badge.svg)](https://github.com/EralpAL/monad-project/actions/workflows/test.yml)
 
-Bir hasta aynı anda tek bir personele atanabilir. Bir personel birden fazla hastayı takip edebilir. Atamayı kaldırmak iki tarafın da kaydını korur.
+Monad is a Turkish-language web application built with Java 21, Spring Boot, and Vaadin. You can search and edit patient and staff records, manage assignments, and create tasks with optional due dates.
 
-## Yerel demo
+Each patient can have one staff member at a time. A staff member can care for multiple patients. Removing an assignment keeps both records intact.
 
-JDK 21 ve ilk kurulum için internet bağlantısı gerekir. Maven Wrapper projeye dahildir.
+## Run the demo
+
+You need JDK 21 and an internet connection for the first run. The project includes the Maven Wrapper and an in-memory H2 database.
+
+```sh
+git clone https://github.com/EralpAL/monad-project.git
+cd monad-project
+```
 
 **Windows PowerShell**
 
@@ -14,42 +21,63 @@ JDK 21 ve ilk kurulum için internet bağlantısı gerekir. Maven Wrapper projey
 .\mvnw.cmd spring-boot:run
 ```
 
-**Linux ve macOS**
+**Linux and macOS**
 
 ```sh
 sh ./mvnw spring-boot:run
 ```
 
-[Uygulamayı açın](http://127.0.0.1:8080). Giriş ekranından bir demo hesabı seçin veya `user` / `123` ile giriş yapın. Demo yalnızca yerel bilgisayarda dinler. H2 bellekte çalışır ve her başlatmada kurgu verilerle sıfırlanır.
+Open [Monad](http://127.0.0.1:8080) and select a demo account, or sign in with username `user` and password `123`.
 
-**İlk deneme** — Atamalar ekranında Ada Demo’nun hastalarını açın. İpek Örnek’i başka bir personele atamayı deneyin. Uygulama mevcut atamayı korur. Atamayı kaldırdıktan sonra yeni personeli seçip tekrar deneyin.
+The default `demo` profile listens only on your computer. Each restart resets the database to the [fictional sample records](src/main/resources/demo.sql).
 
-## Oracle ile yerel geliştirme
+### Try reassigning a patient
 
-`oracle` profili mevcut şemaya bağlanır. Tabloları otomatik oluşturmaz. Yalnızca test verisi içeren bir geliştirme şeması kullanın. Aşağıdaki değişkenleri çalıştırdığınız sürece aktarın.
+1. Open **Atamalar** (Assignments). In the **Personel** (Staff) tab, select **Atamaları gör** (View assignments) next to Ada Demo. You should see İpek Örnek.
+2. Close the dialog. Select Can Örnek and İpek Örnek, then click **Hasta ata** (Assign patient). Monad keeps the existing assignment and asks you to remove it first.
+3. Reopen Ada Demo’s assignments, click **Kaldır** (Remove) next to İpek Örnek, and confirm.
+4. Assign İpek Örnek to Can Örnek again. Open Can’s assignments to verify the change.
 
-| Değişken | Değer |
+## Run the tests
+
+[GitHub Actions](.github/workflows/test.yml) runs the architecture checks and H2 assignment tests on every push and pull request. The separate PostgreSQL integration tests require Docker.
+
+| Test suite | Windows PowerShell | Linux and macOS |
+| --- | --- | --- |
+| Architecture and assignments | `.\mvnw.cmd test` | `sh ./mvnw test` |
+| Full build with integration tests | `.\mvnw.cmd -Pintegration-test verify` | `sh ./mvnw -Pintegration-test verify` |
+
+## Use Oracle for local development
+
+The `oracle` profile connects to an existing schema and leaves schema creation to you. Use a development database with fictional data. Set these environment variables in the shell or IDE that starts Monad.
+
+| Variable | Value |
 | --- | --- |
 | `SPRING_PROFILES_ACTIVE` | `oracle` |
-| `ORACLE_URL` | JDBC adresi, örneğin `jdbc:oracle:thin:@//localhost:1521/FREEPDB1` |
-| `ORACLE_USER` | Şema kullanıcısı |
-| `ORACLE_PASSWORD` | Veritabanı parolası |
-| `MONAD_ADMIN_PASSWORD` | Yerel `admin` hesabı için ayrı bir parola |
+| `ORACLE_URL` | JDBC URL, for example `jdbc:oracle:thin:@//localhost:1521/FREEPDB1` |
+| `ORACLE_USER` | Oracle schema username |
+| `ORACLE_PASSWORD` | Oracle database password |
+| `MONAD_ADMIN_PASSWORD` | A separate password for the local `admin` account |
 
-Aynı başlatma komutunu kullanın. Oracle profilinde örnek hesaplarla giriş kapalıdır. Parolaları kaynak koduna veya Git’e eklemeyin.
+Run the same startup command as above and sign in as `admin`. The Oracle profile disables demo accounts. Keep credentials out of source files and version control.
 
-Hasta ve personel ekranları `HASTA_DCA`, `PERSONAL`, `HASTAPERSONELERALP` tablolarını ve `HASTAPERSONELERALP_SEQ` dizisini kullanır. Hasta tablosundaki `"id"`, `"name"`, `"surname"`, `"tc"` sütunları küçük harflidir. Atama tablosunda `HASTA_ID` için benzersizlik kısıtı önerilir. Görevler için ayrıca `TASK` tablosu ve Hibernate’in görev dizisi gerekir.
+### Schema requirements
 
-## Testler
+| Feature | Required database objects |
+| --- | --- |
+| Patients | `HASTA_DCA` with quoted lowercase columns `"id"`, `"name"`, `"surname"`, and `"tc"` |
+| Staff | `PERSONAL` |
+| Assignments | `HASTAPERSONELERALP` and the `HASTAPERSONELERALP_SEQ` sequence |
+| Tasks | `TASK` and the sequence Hibernate uses to generate task IDs |
 
-```powershell
-.\mvnw.cmd test
-```
+A unique constraint on `HASTAPERSONELERALP.HASTA_ID` helps enforce the one-staff-member-per-patient rule at the database level.
 
-Linux ve macOS için `sh ./mvnw test` kullanın. Mimari kurallar ve H2 üzerindeki atama senaryoları GitHub Actions ile her gönderimde ve çekme isteğinde çalışır. Ayrı PostgreSQL entegrasyon testleri Docker gerektirir.
+## Privacy and deployment
 
-## Kullanım sınırları
+**Use fictional data only.** Monad masks national ID numbers in lists, but signed-in users can see full numbers in the editor and modify records.
 
-Bu sürüm yerel geliştirme ve tanıtım içindir. Kimlik numaraları listelerde maskelenir, düzenleme ekranında tam görünür. Oturum açan kullanıcılar kayıtları düzenleyebilir. Gerçek hasta verileri için rol ve kayıt bazlı erişim, işlem denetimi ve üretim kimlik doğrulaması ayrıca yapılandırılmalıdır. Vaadin üretim modunda geliştirme giriş ekranı devre dışıdır.
+This version is intended for local development and demonstrations. Before handling real patient data, implement role-based and record-level access controls, audit logging, and production authentication. Vaadin production mode disables the development login screen.
 
-[Lisans](LICENSE.md)
+## License
+
+This project is released into the public domain under [The Unlicense](LICENSE.md).
