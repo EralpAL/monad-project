@@ -11,18 +11,18 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "HASTA_DCA")
-public class Hasta implements Kisi {
+public class Patient implements Person {
 
     @Id
     @Column(name = "\"id\"")
     private String id;
 
     @Column(name = "\"name\"")
-    private String ad;
+    private String firstName;
 
     @Column(name = "\"surname\"")
-    private String soyad;
+    private String lastName;
 
     @Column(name = "\"tc\"")
-    private String tc;
+    private String nationalId;
 }

@@ -11,16 +11,16 @@ import com.vaadin.flow.router.RouterLink;
 import jakarta.annotation.security.PermitAll;
 
 @Route("")
-@PageTitle("Genel bakış | Monad")
+@PageTitle("Overview | Monad")
 @PermitAll
 public final class MainView extends Main {
     MainView() {
         addClassName("overview");
-        add(new H1("Genel bakış"), new Paragraph("Kayıtları inceleyin veya hasta atamalarını yönetin."));
+        add(new H1("Overview"), new Paragraph("Browse records or manage patient assignments."));
         var links = new Div(
-                new RouterLink("Hastalar", HastaView.class),
-                new RouterLink("Personel", PersonelView.class),
-                new RouterLink("Hasta atamaları", HastaPersonelView.class));
+                new RouterLink("Patients", PatientView.class),
+                new RouterLink("Staff", StaffMemberView.class),
+                new RouterLink("Patient assignments", AssignmentView.class));
         links.addClassName("quick-links");
         add(links);
     }

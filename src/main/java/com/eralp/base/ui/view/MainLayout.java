@@ -38,7 +38,7 @@ public final class MainLayout extends AppLayout {
     }
 
     private Div createHeader() {
-        addToNavbar(new com.vaadin.flow.component.applayout.DrawerToggle(), new Span("Hasta ve personel yönetimi"));
+        addToNavbar(new com.vaadin.flow.component.applayout.DrawerToggle(), new Span("Patient and staff management"));
         var appLogo = VaadinIcon.HEART.create();
         appLogo.addClassNames(TextColor.PRIMARY, IconSize.LARGE);
 
@@ -80,11 +80,11 @@ public final class MainLayout extends AppLayout {
         var userMenuItem = userMenu.addItem(avatar);
         userMenuItem.add(user.getFullName());
         if (user.getProfileUrl() != null) {
-            userMenuItem.getSubMenu().addItem("Profil",
+            userMenuItem.getSubMenu().addItem("Profile",
                     event -> UI.getCurrent().getPage().open(user.getProfileUrl()));
         }
         // TODO Add additional items to the user menu if needed
-        userMenuItem.getSubMenu().addItem("Çıkış yap", event -> authenticationContext.logout());
+        userMenuItem.getSubMenu().addItem("Sign out", event -> authenticationContext.logout());
 
         return userMenu;
     }

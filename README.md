@@ -2,7 +2,7 @@
 
 [![Maven tests](https://github.com/EralpAL/monad-project/actions/workflows/test.yml/badge.svg)](https://github.com/EralpAL/monad-project/actions/workflows/test.yml)
 
-Monad is a Turkish-language web application built with Java 21, Spring Boot, and Vaadin. You can search and edit patient and staff records, manage assignments, and create tasks with optional due dates.
+Monad is an English-language web application built with Java 21, Spring Boot, and Vaadin. You can search and edit patient and staff records, manage assignments, and create tasks with optional due dates.
 
 Each patient can have one staff member at a time. A staff member can care for multiple patients. Removing an assignment keeps both records intact.
 
@@ -33,9 +33,9 @@ The default `demo` profile listens only on your computer. Each restart resets th
 
 ### Try reassigning a patient
 
-1. Open **Atamalar** (Assignments). In the **Personel** (Staff) tab, select **Atamaları gör** (View assignments) next to Ada Demo. You should see İpek Örnek.
-2. Close the dialog. Select Can Örnek and İpek Örnek, then click **Hasta ata** (Assign patient). Monad keeps the existing assignment and asks you to remove it first.
-3. Reopen Ada Demo’s assignments, click **Kaldır** (Remove) next to İpek Örnek, and confirm.
+1. Open **Assignments**. In the **Staff** tab, select **View assignments** next to Ada Demo. You should see İpek Örnek.
+2. Close the dialog. Select Can Örnek and İpek Örnek, then click **Assign patient**. Monad keeps the existing assignment and asks you to remove it first.
+3. Reopen Ada Demo’s assignments, click **Remove** next to İpek Örnek, and confirm.
 4. Assign İpek Örnek to Can Örnek again. Open Can’s assignments to verify the change.
 
 ## Run the tests

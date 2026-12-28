@@ -16,7 +16,7 @@ import com.vaadin.flow.spring.security.AuthenticationContext;
 /**
  * Login view for development.
  */
-@PageTitle("Giriş | Monad")
+@PageTitle("Sign in | Monad")
 @AnonymousAllowed
 // No @Route annotation - the route is registered dynamically by DevSecurityConfig.
 class DevLoginView extends Main implements BeforeEnterObserver {
@@ -35,11 +35,11 @@ class DevLoginView extends Main implements BeforeEnterObserver {
 
         var i18n = LoginI18n.createDefault();
         i18n.getForm().setTitle("Monad");
-        i18n.getForm().setUsername("Kullanıcı adı");
-        i18n.getForm().setPassword("Parola");
-        i18n.getForm().setSubmit("Giriş yap");
-        i18n.getErrorMessage().setTitle("Giriş başarısız");
-        i18n.getErrorMessage().setMessage("Kullanıcı adını ve parolayı kontrol edin.");
+        i18n.getForm().setUsername("Username");
+        i18n.getForm().setPassword("Password");
+        i18n.getForm().setSubmit("Sign in");
+        i18n.getErrorMessage().setTitle("Sign-in failed");
+        i18n.getErrorMessage().setMessage("Check your username and password.");
         login.setI18n(i18n);
 
         setSizeFull();
@@ -47,7 +47,7 @@ class DevLoginView extends Main implements BeforeEnterObserver {
         var content = new Div(login);
         content.addClassName("dev-content-div");
         if (!env.matchesProfiles("oracle")) {
-            var users = new Div(new Div("Demo hesabı seçin"));
+            var users = new Div(new Div("Choose a demo account"));
             users.addClassName("dev-users");
             SampleUsers.ALL_USERS.forEach(user -> users.add(createSampleUserCard(user)));
             content.add(users);
@@ -62,8 +62,8 @@ class DevLoginView extends Main implements BeforeEnterObserver {
         var fullName = new H3(user.getAppUser().getFullName());
 
         var credentials = new DescriptionList();
-        credentials.add(new DescriptionList.Term("Kullanıcı adı"), new DescriptionList.Description(user.getUsername()));
-        credentials.add(new DescriptionList.Term("Parola"),
+        credentials.add(new DescriptionList.Term("Username"), new DescriptionList.Description(user.getUsername()));
+        credentials.add(new DescriptionList.Term("Password"),
                 new DescriptionList.Description(SampleUsers.SAMPLE_PASSWORD));
 
         // Make it easier to log in while still going through the normal authentication process.

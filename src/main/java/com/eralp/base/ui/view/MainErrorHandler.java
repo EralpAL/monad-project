@@ -21,7 +21,7 @@ class MainErrorHandler {
                     log.error("An unexpected error occurred", errorEvent.getThrowable());
                     errorEvent.getComponent().flatMap(Component::getUI).ifPresent(ui -> {
                         var notification = new Notification(
-                                "İşlem tamamlanamadı. Lütfen tekrar deneyin.");
+                                "Something went wrong. Please try again.");
                         notification.addThemeVariants(NotificationVariant.LUMO_ERROR);
                         notification.setPosition(Notification.Position.TOP_CENTER);
                         notification.setDuration(3000);

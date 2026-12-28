@@ -66,9 +66,9 @@ class DevSecurityConfig {
         if (env.matchesProfiles("oracle")) {
             String password = env.getRequiredProperty("MONAD_ADMIN_PASSWORD");
             if (password.isBlank()) {
-                throw new IllegalStateException("MONAD_ADMIN_PASSWORD boş olamaz.");
+                throw new IllegalStateException("MONAD_ADMIN_PASSWORD must not be blank.");
             }
-            var admin = DevUser.builder().preferredUsername("admin").fullName("Monad Yönetici")
+            var admin = DevUser.builder().preferredUsername("admin").fullName("Monad Administrator")
                     .password(password).roles("ADMIN", "USER").build();
             return new DevUserDetailsService(java.util.List.of(admin));
         }

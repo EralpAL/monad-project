@@ -25,8 +25,8 @@ import java.util.Optional;
 import static com.vaadin.flow.spring.data.VaadinSpringDataHelpers.toSpringPageRequest;
 
 @Route("task-list")
-@PageTitle("Görevler")
-@Menu(order = 4, icon = "vaadin:clipboard-check", title = "Görevler")
+@PageTitle("Tasks")
+@Menu(order = 4, icon = "vaadin:clipboard-check", title = "Tasks")
 @PermitAll // When security is enabled, allow all authenticated users
 public class TaskListView extends Main {
 
@@ -41,48 +41,49 @@ public class TaskListView extends Main {
         this.taskService = taskService;
 
         description = new TextField();
-        description.setPlaceholder("Yeni görev");
-        description.setAriaLabel("Görev açıklaması");
+        description.setPlaceholder("New task");
+        description.setAriaLabel("Task description");
         description.setMaxLength(Task.DESCRIPTION_MAX_LENGTH);
         description.setMinWidth("20em");
 
         dueDate = new DatePicker();
-        dueDate.setPlaceholder("Son tarih");
-        dueDate.setAriaLabel("Son tarih");
+        dueDate.setLocale(java.util.Locale.ENGLISH);
+        dueDate.setPlaceholder("Due date");
+        dueDate.setAriaLabel("Due date");
 
-        createBtn = new Button("Oluştur", event -> createTask());
+        createBtn = new Button("Create", event -> createTask());
         createBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
         var dateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM).withZone(clock.getZone())
-                .withLocale(getLocale());
-        var dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(getLocale());
+                .withLocale(java.util.Locale.ENGLISH);
+        var dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(java.util.Locale.ENGLISH);
 
         taskGrid = new Grid<>();
         taskGrid.setItems(query -> taskService.list(toSpringPageRequest(query)).stream());
-        taskGrid.addColumn(Task::getDescription).setHeader("Açıklama");
-        taskGrid.addColumn(task -> Optional.ofNullable(task.getDueDate()).map(dateFormatter::format).orElse("Belirtilmedi"))
-                .setHeader("Son tarih");
-        taskGrid.addColumn(task -> dateTimeFormatter.format(task.getCreationDate())).setHeader("Oluşturulma tarihi");
+        taskGrid.addColumn(Task::getDescription).setHeader("Description");
+        taskGrid.addColumn(task -> Optional.ofNullable(task.getDueDate()).map(dateFormatter::format).orElse("No due date"))
+                .setHeader("Due date");
+        taskGrid.addColumn(task -> dateTimeFormatter.format(task.getCreationDate())).setHeader("Created");
         taskGrid.setSizeFull();
 
         setSizeFull();
         addClassNames(LumoUtility.BoxSizing.BORDER, LumoUtility.Display.FLEX, LumoUtility.FlexDirection.COLUMN,
                 LumoUtility.Padding.MEDIUM, LumoUtility.Gap.SMALL);
 
-        add(new ViewToolbar("Görevler", ViewToolbar.group(description, dueDate, createBtn)));
+        add(new ViewToolbar("Tasks", ViewToolbar.group(description, dueDate, createBtn)));
         add(taskGrid);
     }
 
     private void createTask() {
         if (description.getValue().isBlank() || dueDate.isInvalid()) {
-            Notification.show("Görev açıklamasını ve tarihi kontrol edin.");
+            Notification.show("Check the task description and due date.");
             return;
         }
         taskService.createTask(description.getValue().strip(), dueDate.getValue());
         taskGrid.getDataProvider().refreshAll();
         description.clear();
         dueDate.clear();
-        Notification.show("Görev eklendi", 3000, Notification.Position.BOTTOM_END)
+        Notification.show("Task added.", 3000, Notification.Position.BOTTOM_END)
                 .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
     }
 
