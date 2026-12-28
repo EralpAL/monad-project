@@ -14,7 +14,9 @@ class ArchitectureTest {
 
     static final String BASE_PACKAGE = "com.eralp";
 
-    private final JavaClasses importedClasses = new ClassFileImporter().importPackages(BASE_PACKAGE);
+    private final JavaClasses importedClasses = new ClassFileImporter()
+            .withImportOption(new com.tngtech.archunit.core.importer.ImportOption.DoNotIncludeTests())
+            .importPackages(BASE_PACKAGE);
 
     // TODO Add your own rules and remove those that don't apply to your project
 

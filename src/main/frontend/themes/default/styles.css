@@ -1,2 +1,33 @@
-
 @import url("dev-login.css");
+
+html {
+  --lumo-primary-color: #086c67;
+  --lumo-primary-text-color: #086c67;
+  --lumo-primary-color-10pct: #086c671a;
+  --lumo-primary-color-50pct: #086c6780;
+  --lumo-header-text-color: #153247;
+}
+
+.overview {
+  padding: clamp(1rem, 5vw, 4rem);
+  max-width: 64rem;
+  margin: auto;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.quick-links a {
+  padding: 2rem 1.5rem;
+  background: var(--lumo-primary-color-10pct);
+  border-radius: 1rem;
+  font-weight: 600;
+}
+
+.quick-links a:hover {
+  box-shadow: inset 0 0 0 2px var(--lumo-primary-color);
+}

@@ -1,0 +1,28 @@
+package com.eralp.base.domain;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "HASTA_DCA")
+public class Hasta implements Kisi {
+
+    @Id
+    @Column(name = "\"id\"")
+    private String id;
+
+    @Column(name = "\"name\"")
+    private String ad;
+
+    @Column(name = "\"surname\"")
+    private String soyad;
+
+    @Column(name = "\"tc\"")
+    private String tc;
+}

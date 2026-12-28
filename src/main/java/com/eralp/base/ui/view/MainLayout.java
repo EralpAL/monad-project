@@ -38,11 +38,11 @@ public final class MainLayout extends AppLayout {
     }
 
     private Div createHeader() {
-        // TODO Replace with real application logo and name
-        var appLogo = VaadinIcon.CUBES.create();
+        addToNavbar(new com.vaadin.flow.component.applayout.DrawerToggle(), new Span("Hasta ve personel yönetimi"));
+        var appLogo = VaadinIcon.HEART.create();
         appLogo.addClassNames(TextColor.PRIMARY, IconSize.LARGE);
 
-        var appName = new Span("Monad Project");
+        var appName = new Span("Monad");
         appName.addClassNames(FontWeight.SEMIBOLD, FontSize.LARGE);
 
         var header = new Div(appLogo, appName);
@@ -80,11 +80,11 @@ public final class MainLayout extends AppLayout {
         var userMenuItem = userMenu.addItem(avatar);
         userMenuItem.add(user.getFullName());
         if (user.getProfileUrl() != null) {
-            userMenuItem.getSubMenu().addItem("View Profile",
+            userMenuItem.getSubMenu().addItem("Profil",
                     event -> UI.getCurrent().getPage().open(user.getProfileUrl()));
         }
         // TODO Add additional items to the user menu if needed
-        userMenuItem.getSubMenu().addItem("Logout", event -> authenticationContext.logout());
+        userMenuItem.getSubMenu().addItem("Çıkış yap", event -> authenticationContext.logout());
 
         return userMenu;
     }

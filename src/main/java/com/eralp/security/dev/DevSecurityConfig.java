@@ -62,7 +62,16 @@ class DevSecurityConfig {
     }
 
     @Bean
-    UserDetailsService userDetailsService() {
+    UserDetailsService userDetailsService(org.springframework.core.env.Environment env) {
+        if (env.matchesProfiles("oracle")) {
+            String password = env.getRequiredProperty("MONAD_ADMIN_PASSWORD");
+            if (password.isBlank()) {
+                throw new IllegalStateException("MONAD_ADMIN_PASSWORD boş olamaz.");
+            }
+            var admin = DevUser.builder().preferredUsername("admin").fullName("Monad Yönetici")
+                    .password(password).roles("ADMIN", "USER").build();
+            return new DevUserDetailsService(java.util.List.of(admin));
+        }
         return new DevUserDetailsService(SampleUsers.ALL_USERS);
     }
 

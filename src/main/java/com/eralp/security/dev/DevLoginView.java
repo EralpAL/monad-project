@@ -6,7 +6,7 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.*;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.login.LoginForm;
-import com.vaadin.flow.component.page.WebStorage;
+import com.vaadin.flow.component.login.LoginI18n;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
@@ -16,18 +16,16 @@ import com.vaadin.flow.spring.security.AuthenticationContext;
 /**
  * Login view for development.
  */
-@PageTitle("Login")
+@PageTitle("Giriş | Monad")
 @AnonymousAllowed
 // No @Route annotation - the route is registered dynamically by DevSecurityConfig.
 class DevLoginView extends Main implements BeforeEnterObserver {
 
     static final String LOGIN_PATH = "dev-login";
-    private static final String CALLOUT_HIDDEN_KEY = "walking-skeleton-dev-login-callout-hidden";
-
     private final AuthenticationContext authenticationContext;
     private final LoginForm login;
 
-    DevLoginView(AuthenticationContext authenticationContext) {
+    DevLoginView(AuthenticationContext authenticationContext, org.springframework.core.env.Environment env) {
         this.authenticationContext = authenticationContext;
 
         // Create the components
@@ -35,32 +33,26 @@ class DevLoginView extends Main implements BeforeEnterObserver {
         login.setAction(LOGIN_PATH);
         login.setForgotPasswordButtonVisible(false);
 
-        var exampleUsers = new Div(new Div("Use the following details to login"));
-        SampleUsers.ALL_USERS.forEach(user -> exampleUsers.add(createSampleUserCard(user)));
+        var i18n = LoginI18n.createDefault();
+        i18n.getForm().setTitle("Monad");
+        i18n.getForm().setUsername("Kullanıcı adı");
+        i18n.getForm().setPassword("Parola");
+        i18n.getForm().setSubmit("Giriş yap");
+        i18n.getErrorMessage().setTitle("Giriş başarısız");
+        i18n.getErrorMessage().setMessage("Kullanıcı adını ve parolayı kontrol edin.");
+        login.setI18n(i18n);
 
-        // Configure the view
         setSizeFull();
-        addClassNames("dev-login-view");
-
-        exampleUsers.addClassNames("dev-users");
-
-        var contentDiv = new Div(login, exampleUsers);
-        contentDiv.addClassNames("dev-content-div");
-        add(contentDiv);
-
-        var devModeMenuDiv = new Div("You can also use the Dev Mode Menu here to impersonate any user");
-        devModeMenuDiv.addClassNames("dev-mode-speech-bubble");
-        // Hide the callout when clicked
-        devModeMenuDiv.addClickListener(event -> {
-            WebStorage.setItem(WebStorage.Storage.LOCAL_STORAGE, CALLOUT_HIDDEN_KEY, "1");
-            devModeMenuDiv.setVisible(false);
-        });
-        devModeMenuDiv.setVisible(false);
-        add(devModeMenuDiv);
-
-        // Don't show the callout if already hidden once
-        WebStorage.getItem(WebStorage.Storage.LOCAL_STORAGE, CALLOUT_HIDDEN_KEY,
-                value -> devModeMenuDiv.setVisible(value == null));
+        addClassName("dev-login-view");
+        var content = new Div(login);
+        content.addClassName("dev-content-div");
+        if (!env.matchesProfiles("oracle")) {
+            var users = new Div(new Div("Demo hesabı seçin"));
+            users.addClassName("dev-users");
+            SampleUsers.ALL_USERS.forEach(user -> users.add(createSampleUserCard(user)));
+            content.add(users);
+        }
+        add(content);
     }
 
     private Component createSampleUserCard(DevUser user) {
@@ -70,8 +62,8 @@ class DevLoginView extends Main implements BeforeEnterObserver {
         var fullName = new H3(user.getAppUser().getFullName());
 
         var credentials = new DescriptionList();
-        credentials.add(new DescriptionList.Term("Username"), new DescriptionList.Description(user.getUsername()));
-        credentials.add(new DescriptionList.Term("Password"),
+        credentials.add(new DescriptionList.Term("Kullanıcı adı"), new DescriptionList.Description(user.getUsername()));
+        credentials.add(new DescriptionList.Term("Parola"),
                 new DescriptionList.Description(SampleUsers.SAMPLE_PASSWORD));
 
         // Make it easier to log in while still going through the normal authentication process.

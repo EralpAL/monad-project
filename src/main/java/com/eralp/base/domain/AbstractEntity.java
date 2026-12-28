@@ -1,8 +1,9 @@
 package com.eralp.base.domain;
 
-import jakarta.persistence.MappedSuperclass;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.util.ProxyUtils;
+
+import jakarta.persistence.MappedSuperclass;
 
 @MappedSuperclass
 public abstract class AbstractEntity<ID> {

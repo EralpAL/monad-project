@@ -1,32 +1,30 @@
 package com.eralp.base.ui.view;
 
-import com.eralp.base.ui.component.ViewToolbar;
-
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Main;
+import com.vaadin.flow.component.html.Paragraph;
+import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import com.vaadin.flow.theme.lumo.LumoUtility;
+import com.vaadin.flow.router.RouterLink;
 import jakarta.annotation.security.PermitAll;
 
-/**
- * This view shows up when a user navigates to the root ('/') of the application.
- */
-@Route
-@PermitAll // When security is enabled, allow all authenticated users
+@Route("")
+@PageTitle("Genel bakış | Monad")
+@PermitAll
 public final class MainView extends Main {
-
-    // TODO Replace with your own main view.
-
     MainView() {
-        addClassName(LumoUtility.Padding.MEDIUM);
-        add(new ViewToolbar("Main"));
-        add(new Div("Please select a view from the menu on the left."));
+        addClassName("overview");
+        add(new H1("Genel bakış"), new Paragraph("Kayıtları inceleyin veya hasta atamalarını yönetin."));
+        var links = new Div(
+                new RouterLink("Hastalar", HastaView.class),
+                new RouterLink("Personel", PersonelView.class),
+                new RouterLink("Hasta atamaları", HastaPersonelView.class));
+        links.addClassName("quick-links");
+        add(links);
     }
 
-    /**
-     * Navigates to the main view.
-     */
     public static void showMainView() {
         UI.getCurrent().navigate(MainView.class);
     }
